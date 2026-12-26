@@ -20,7 +20,10 @@ public class WelcomeActivity extends BaseActivity {
 
         PrefUtils.clearAutoLoginOnColdStart(this);
         findViewById(R.id.btnEnter).setOnClickListener(v -> goNext());
-        handler.postDelayed(jumpRunnable, 1400);
+        // UI 自动化测试可通过 keep_welcome=true 暂停自动跳转，便于稳定截取欢迎页
+        if (!getIntent().getBooleanExtra("keep_welcome", false)) {
+            handler.postDelayed(jumpRunnable, 1400);
+        }
     }
 
     private synchronized void goNext() {
