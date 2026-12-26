@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 网络、震动、通知 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 前台服务 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- 读取系统通讯录与拍照 -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.CampusMarket">
+
+        <activity android:name=".ui.WelcomeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.RegisterActivity" android:exported="false" />
+        <activity android:name=".ui.MainActivity" android:exported="false" />
+        <activity android:name=".ui.ProductListActivity" android:exported="false" />
+        <activity android:name=".ui.ProductEditActivity" android:exported="false" />
+        <activity android:name=".ui.ProductDetailActivity" android:exported="false" />
+        <activity android:name=".ui.CartActivity" android:exported="false" />
+        <activity android:name=".ui.CheckoutActivity" android:exported="false" />
+        <activity android:name=".ui.OrderListActivity" android:exported="false" />
+        <activity android:name=".ui.OrderDetailActivity" android:exported="false" />
+        <activity android:name=".ui.ContactsActivity" android:exported="false" />
+        <activity android:name=".ui.SettingsActivity" android:exported="false" />
+        <activity android:name=".ui.ProfileActivity" android:exported="false" />
+        <activity android:name=".ui.NetworkActivity" android:exported="false" />
+        <activity android:name=".ui.ChatBotActivity" android:exported="false" />
+
+        <!-- 自定义 Content Provider：对外共享在售商品数据 -->
+        <provider
+            android:name=".provider.MarketContentProvider"
+            android:authorities="com.liyx.campusmarket.provider"
+            android:enabled="true"
+            android:exported="true" />
+
+        <!-- 全局数据变更广播接收器 -->
+        <receiver
+            android:name=".receiver.DataChangeReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.liyx.campusmarket.ACTION_DATA_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 拍照文件共享 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.liyx.campusmarket.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- 后台定时提醒服务 -->
+        <service
+            android:name=".service.ReminderService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="orange_primary">#E8590C</color>
+    <color name="orange_dark">#BF4A08</color>
+    <color name="orange_light">#FFF0E6</color>
+    <color name="teal_accent">#0F766E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#1F2329</color>
+    <color name="text_main">#1F2329</color>
+    <color name="text_sub">#646A73</color>
+    <color name="bg_page">#F6F7F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="divider">#E5E6EB</color>
+    <color name="green_ok">#16A34A</color>
+    <color name="red_warn">#DC2626</color>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="categories">
+        <item>全部</item>
+        <item>教材书籍</item>
+        <item>数码电子</item>
+        <item>生活用品</item>
+        <item>运动户外</item>
+        <item>服饰穿搭</item>
+        <item>其他闲置</item>
+    </string-array>
+
+    <string-array name="conditions">
+        <item>全新未拆</item>
+        <item>99新</item>
+        <item>95新</item>
+        <item>9成新</item>
+        <item>8成新</item>
+    </string-array>
+
+    <string-array name="sort_modes">
+        <item>最新发布</item>
+        <item>价格从低到高</item>
+        <item>价格从高到低</item>
+    </string-array>
+</resources>
