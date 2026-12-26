@@ -65,3 +65,9 @@ gradlew.bat clean assembleDebug testDebugUnitTest
 7. **Service**：前台定时提醒服务，启动立即执行一次检查并按设置周期循环；通过广播与 Receiver 联动发送系统通知；设置页可启动、停止、立即执行一次检查并查看运行日志摘要。
 8. **网络编程与多媒体**：`HttpURLConnection` 子线程请求 JSON + `org.json` 解析 + `WebView` 展示公告；相机拍照与相册选图保存封面。
 9. **体验与加分项**：深色模式（DayNight 主题）、JSON 数据导出/导入备份、下拉刷新与滑动删除、拍照上传、内置问答机器人小助手。
+
+## 五、测试与验收记录
+
+- 单元测试：`app/src/test/java/com/liyx/campusmarket/MarketLogicUnitTest.java`，覆盖商品价格正数校验、手机号格式校验、金额格式化与加盐 SHA-256 一致性，离线执行 `testDebugUnitTest` 全部通过。
+- 集成验收：在 Android 14（API 34，1080×2400）模拟器完成 9 个阶段端到端回归测试，产出 37 张实测运行截图（编号 01～37，逐张对应实验报告正文引用），覆盖注册回传、登录会话、商品 CRUD（列表/新增/修改/删除/查询双证据）、通讯录读取与 ACTION_PICK、事务下单与快照、Provider 跨进程写入自动刷新、前台 Service 通知、深色模式与版权署名、JSON 备份恢复、HTTP JSON 与问答助手。
+- 离线编译：如本机已缓存 AGP 8.2.2 与 Gradle 8.6 依赖，可加 `--offline` 加速构建；未联网环境下 `gradle-wrapper.properties` 已指向腾讯云镜像。
