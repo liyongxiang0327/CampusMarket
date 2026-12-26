@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/bg_banner">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="校园集市 CampusMarket" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/white" />
+        <TextView android:id="@+id/tvWelcomeUser" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="你好，同学" android:textSize="14sp" android:textColor="@color/white" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
+            <EditText android:id="@+id/etHomeSearch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="42dp" android:hint="搜索教材、耳机、自行车…" android:textSize="13sp" android:paddingStart="12dp" android:background="@drawable/bg_card_round" />
+            <Button android:id="@+id/btnHomeSearch" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="8dp" android:backgroundTint="@color/orange_dark" android:text="搜索" android:textColor="@color/white" android:minHeight="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:padding="8dp">
+
+        <Button android:id="@+id/btnNavList" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="商品大厅\n分类/筛选" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavPublish" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="发布闲置\n拍照/编辑" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavCart" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="购物车\n(0)" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavOrders" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="我的订单\n交易记录" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavContacts" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="系统通讯录\nProvider读取" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavNetwork" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="远程资讯\nHTTP+JSON" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavChat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="校园小助手\n智能问答" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavProfile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="个人中心\n我的发布" android:textSize="12sp" style="@style/SubButton" />
+        <Button android:id="@+id/btnNavSettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_margin="3dp" android:text="设置中心\n主题/版权" android:textSize="12sp" style="@style/SubButton" />
+    </GridLayout>
+
+    <TextView
+        android:id="@+id/tvMainSyncInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:padding="8dp"
+        android:background="@drawable/bg_card_round"
+        android:textSize="11sp"
+        android:textColor="@color/teal_accent"
+        android:text="Provider + 广播监听已启动" />
+
+    <TextView
+        android:id="@+id/tvMainSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        android:text="最新闲置推荐（点击商品查看详情）"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_main" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMainRecommend"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:clipToPadding="false" />
+</LinearLayout>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_margin="12dp" android:padding="12dp" android:background="@drawable/bg_card_round">
+        <TextView android:id="@+id/tvContactsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_main" android:text="正在检查通讯录权限…" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+            <Button android:id="@+id/btnReqContactsPerm" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="申请权限" android:textSize="11sp" android:paddingStart="2dp" android:paddingEnd="2dp" />
+            <Button android:id="@+id/btnActionPick" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="ACTION_PICK" android:textSize="11sp" android:paddingStart="2dp" android:paddingEnd="2dp" />
+            <Button android:id="@+id/btnRefreshContacts" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="重新读取" android:textSize="11sp" android:paddingStart="2dp" android:paddingEnd="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvContacts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:textSize="11sp" android:textColor="@color/text_sub" android:text="原理：通过系统预定义 ContactsContract Phone ContentProvider 查询联系人姓名与号码；从结算页进入时，点击联系人将结果回传结算页。" />
+</LinearLayout>

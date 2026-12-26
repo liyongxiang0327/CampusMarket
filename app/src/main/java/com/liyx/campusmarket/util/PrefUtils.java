@@ -26,15 +26,28 @@ public final class PrefUtils {
                 .apply();
     }
 
+    /** 当前会话中的登录用户 ID（运行期页面跳转始终有效）。 */
     public static long getLoginUserId(Context ctx) {
-        if (!session(ctx).getBoolean("remember", false)) {
-            return -1L;
-        }
         return session(ctx).getLong("user_id", -1L);
+    }
+
+    /** 下次冷启动是否自动登录。 */
+    public static boolean canAutoLogin(Context ctx) {
+        return session(ctx).getBoolean("remember", false) && getLoginUserId(ctx) > 0;
+    }
+
+    public static boolean isRememberChecked(Context ctx) {
+        return session(ctx).getBoolean("remember", true);
     }
 
     public static String getLastAccount(Context ctx) {
         return session(ctx).getString("account", "");
+    }
+
+    public static void clearAutoLoginOnColdStart(Context ctx) {
+        if (!isRememberChecked(ctx)) {
+            session(ctx).edit().remove("user_id").apply();
+        }
     }
 
     public static void logout(Context ctx) {

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/bg_card_round">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="偏好设置（SharedPreferences）" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/orange_primary" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/swDarkMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="深色模式（Dark Mode）" android:textColor="@color/text_main" />
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/swNotify" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="接收交易提醒与后台服务通知" android:textColor="@color/text_main" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="商品列表默认排序" android:textSize="12sp" android:textColor="@color/text_sub" />
+                <Spinner android:id="@+id/spSettingSort" android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/bg_card_round" android:entries="@array/sort_modes" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="定时检查间隔（分钟）" android:textSize="12sp" android:textColor="@color/text_sub" />
+                <RadioGroup android:id="@+id/rgRemindInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <RadioButton android:id="@+id/rbMin1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 分钟" android:textColor="@color/text_main" android:textSize="12sp" />
+                    <RadioButton android:id="@+id/rbMin30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="30 分钟" android:textColor="@color/text_main" android:textSize="12sp" />
+                    <RadioButton android:id="@+id/rbMin60" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="60 分钟" android:textColor="@color/text_main" android:textSize="12sp" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp" android:padding="12dp" android:background="@drawable/bg_card_round">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Service 定时提醒与广播联动" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/orange_primary" />
+                <TextView android:id="@+id/tvServiceStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="12sp" android:textColor="@color/text_main" />
+                <TextView android:id="@+id/tvBroadcastInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textSize="12sp" android:textColor="@color/teal_accent" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                    <Button android:id="@+id/btnStartService" style="@style/PrimaryButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="启动服务" android:textSize="12sp" />
+                    <Button android:id="@+id/btnStopService" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="停止服务" android:textSize="12sp" />
+                </LinearLayout>
+                <Button android:id="@+id/btnRunServiceNow" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="立即执行一次定时检查并触发通知" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp" android:padding="12dp" android:background="@drawable/bg_card_round">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="数据备份与跨应用 Provider" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/orange_primary" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                    <Button android:id="@+id/btnExportBackup" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="导出 JSON 备份" android:textSize="12sp" />
+                    <Button android:id="@+id/btnImportBackup" style="@style/SubButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="从备份恢复" android:textSize="12sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvBackupResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="11sp" android:textColor="@color/text_sub" />
+                <Button android:id="@+id/btnProviderCrossTest" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="跨进程 ContentResolver 查询商品 Provider" android:textSize="12sp" />
+                <Button android:id="@+id/btnOpenNetwork" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="打开网络 JSON 资讯页" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp" android:padding="14dp" android:background="@drawable/bg_card_round">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="版权说明 / About" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/orange_primary" />
+                <TextView android:id="@+id/tvCopyright" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="13sp" android:lineSpacingMultiplier="1.45" android:textColor="@color/text_main" android:text="校园集市 CampusMarket v1.0.0\n开发作者：李勇翔\n学号：202434076224\n专业班级：240762\n学校：河南财经政法大学\n课程：移动应用开发技术（课程设计）\n技术栈：Java + Android SDK 34 + SQLite + ContentProvider\n开源组件：AndroidX AppCompat / Material Components / RecyclerView\n本应用仅供课程学习与校内二手交易演示使用。" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

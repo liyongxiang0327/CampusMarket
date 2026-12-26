@@ -10,6 +10,23 @@
         <item>其他闲置</item>
     </string-array>
 
+    <string-array name="categories_edit">
+        <item>教材书籍</item>
+        <item>数码电子</item>
+        <item>生活用品</item>
+        <item>运动户外</item>
+        <item>服饰穿搭</item>
+        <item>其他闲置</item>
+    </string-array>
+
+    <string-array name="status_filter">
+        <item>全部状态</item>
+        <item>在售</item>
+        <item>已售出</item>
+        <item>已预订</item>
+        <item>下架</item>
+    </string-array>
+
     <string-array name="conditions">
         <item>全新未拆</item>
         <item>99新</item>
