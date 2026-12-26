@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="10dp" android:gravity="center_vertical">
+        <EditText android:id="@+id/etSearch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp" android:hint="关键词（名称/描述）" android:textSize="13sp" android:background="@drawable/bg_card_round" android:paddingStart="10dp" />
+        <Button android:id="@+id/btnSearch" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="6dp" android:text="查询" android:textSize="13sp" android:minHeight="0dp" style="@style/PrimaryButton" />
+        <Button android:id="@+id/btnResetSearch" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="6dp" android:text="重置" android:textSize="13sp" android:minHeight="0dp" style="@style/SubButton" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:gravity="center_vertical">
+        <Spinner android:id="@+id/spCategory" android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="42dp" android:background="@drawable/bg_card_round" android:padding="4dp" />
+        <Spinner android:id="@+id/spStatus" android:layout_width="0dp" android:layout_weight="1" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/bg_card_round" android:padding="4dp" />
+        <Spinner android:id="@+id/spSort" android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="42dp" android:layout_marginStart="6dp" android:background="@drawable/bg_card_round" android:padding="4dp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp">
+        <CheckBox android:id="@+id/cbOnlyMine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="只看我的发布" android:textSize="12sp" android:textColor="@color/text_main" />
+        <TextView android:id="@+id/tvListCount" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="end" android:text="共 0 条" android:textSize="12sp" android:textColor="@color/text_sub" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvListBroadcast"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="6dp"
+        android:padding="7dp"
+        android:background="@drawable/bg_card_round"
+        android:textSize="11sp"
+        android:textColor="@color/teal_accent"
+        android:text="BroadcastReceiver 与 ContentObserver 已注册" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvProducts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:clipToPadding="false" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="10dp" android:background="@color/card_bg">
+        <Button android:id="@+id/btnPublishNew" style="@style/PrimaryButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="＋ 发布闲置商品" />
+        <Button android:id="@+id/btnListToCart" style="@style/SubButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="去购物车" />
+    </LinearLayout>
+</LinearLayout>

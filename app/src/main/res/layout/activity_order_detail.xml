@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvOrderBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:background="@drawable/bg_card_round"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/teal_accent" />
+
+            <TextView
+                android:id="@+id/tvOrderDetailInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:padding="14dp"
+                android:background="@drawable/bg_card_round"
+                android:textSize="14sp"
+                android:lineSpacingMultiplier="1.4"
+                android:textColor="@color/text_main" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginBottom="8dp" android:text="订单商品明细（下单时快照，改价/删除原商品不影响）" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_main" />
+
+            <LinearLayout android:id="@+id/layoutOrderItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
+            <Button android:id="@+id/btnOrderConfirm" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="确认收货" />
+            <Button android:id="@+id/btnOrderBackList" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="查看全部订单" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

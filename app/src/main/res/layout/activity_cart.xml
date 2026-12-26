@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <TextView android:id="@+id/tvCartTip" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:text="勾选商品后点击结算；长按列表空白处可返回；删除需二次确认" android:textSize="12sp" android:textColor="@color/text_sub" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
+        <TextView
+            android:id="@+id/tvCartEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="购物车还是空的，去商品大厅逛逛吧"
+            android:textSize="14sp"
+            android:textColor="@color/text_sub"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp" android:background="@color/card_bg">
+        <CheckBox android:id="@+id/cbAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="全选" android:textColor="@color/text_main" />
+        <TextView android:id="@+id/tvCartTotal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="end" android:layout_marginEnd="8dp" android:text="合计：¥ 0.00" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/orange_primary" />
+        <Button android:id="@+id/btnCheckout" style="@style/PrimaryButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="去结算" />
+    </LinearLayout>
+</LinearLayout>

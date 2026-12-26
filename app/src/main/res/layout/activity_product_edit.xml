@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_page">
+
+    <include layout="@layout/view_topbar" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:id="@+id/tvEditTitle" style="@style/PageTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="发布新商品" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp" android:gravity="center_vertical">
+                <ImageView android:id="@+id/ivPreview" android:layout_width="108dp" android:layout_height="108dp" android:scaleType="centerCrop" android:background="@drawable/ic_placeholder_cover" android:src="@drawable/ic_placeholder_cover" android:contentDescription="封面预览" />
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <Button android:id="@+id/btnTakePhoto" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="拍照上传" android:textSize="13sp" />
+                    <Button android:id="@+id/btnPickImage" style="@style/SubButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="相册选择图片" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="图片将压缩至最长边 1080px 后保存到应用私有 File 目录" android:textSize="11sp" android:textColor="@color/text_sub" />
+
+            <EditText android:id="@+id/etProdName" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:hint="商品名称（2~40 字）" android:background="@drawable/bg_card_round" android:paddingStart="12dp" />
+            <EditText android:id="@+id/etProdPrice" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:hint="出售价格（元，>0 且最多两位小数）" android:inputType="numberDecimal" android:background="@drawable/bg_card_round" android:paddingStart="12dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="商品分类" android:textSize="12sp" android:textColor="@color/text_sub" />
+            <Spinner android:id="@+id/spEditCategory" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_card_round" android:entries="@array/categories_edit" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="新旧成色" android:textSize="12sp" android:textColor="@color/text_sub" />
+            <Spinner android:id="@+id/spEditCondition" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_card_round" android:entries="@array/conditions" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="商品状态" android:textSize="12sp" android:textColor="@color/text_sub" />
+            <Spinner android:id="@+id/spEditStatus" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_card_round">
+            </Spinner>
+
+            <EditText android:id="@+id/etProdDesc" android:layout_width="match_parent" android:layout_height="110dp" android:gravity="top" android:layout_marginTop="12dp" android:hint="商品描述：使用情况、配件、自提地点等" android:background="@drawable/bg_card_round" android:padding="12dp" />
+
+            <TextView android:id="@+id/tvEditError" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/red_warn" />
+
+            <Button android:id="@+id/btnSaveProduct" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="保存并返回" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

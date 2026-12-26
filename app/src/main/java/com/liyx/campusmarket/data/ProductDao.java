@@ -38,36 +38,29 @@ public class ProductDao {
         return cv;
     }
 
+    /** 通过自定义 ContentProvider 写入，由 Provider 统一触发 notifyChange 与广播。 */
     public long insertProduct(Product p) {
-        long id = helper.getWritableDatabase().insertOrThrow(DbContract.PRODUCT, null, toValues(p));
-        NotifyHelper.notifyDataChanged(appContext, "product");
-        return id;
+        android.net.Uri uri = appContext.getContentResolver().insert(
+                NotifyHelper.PRODUCT_URI, toValues(p));
+        return uri == null ? -1L : android.content.ContentUris.parseId(uri);
     }
 
     public int updateProduct(Product p) {
-        int rows = helper.getWritableDatabase().update(DbContract.PRODUCT, toValues(p),
-                "id=?", new String[]{String.valueOf(p.id)});
-        if (rows > 0) NotifyHelper.notifyDataChanged(appContext, "product");
-        return rows;
+        return appContext.getContentResolver().update(
+                NotifyHelper.PRODUCT_URI, toValues(p), "id=?",
+                new String[]{String.valueOf(p.id)});
     }
 
     public int updateStatus(long productId, String status) {
         ContentValues cv = new ContentValues();
         cv.put("status", status);
-        int rows = helper.getWritableDatabase().update(DbContract.PRODUCT, cv, "id=?",
+        return appContext.getContentResolver().update(NotifyHelper.PRODUCT_URI, cv, "id=?",
                 new String[]{String.valueOf(productId)});
-        if (rows > 0) NotifyHelper.notifyDataChanged(appContext, "product");
-        return rows;
     }
 
     public int deleteProduct(long productId) {
-        int rows = helper.getWritableDatabase().delete(DbContract.PRODUCT, "id=?",
+        return appContext.getContentResolver().delete(NotifyHelper.PRODUCT_URI, "id=?",
                 new String[]{String.valueOf(productId)});
-        if (rows > 0) {
-            NotifyHelper.notifyDataChanged(appContext, "product");
-            NotifyHelper.notifyDataChanged(appContext, "cart");
-        }
-        return rows;
     }
 
     public Product getById(long id) {

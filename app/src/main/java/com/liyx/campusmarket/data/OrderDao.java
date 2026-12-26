@@ -79,7 +79,9 @@ public class OrderDao {
 
                 db.execSQL("UPDATE product SET status='已售出' WHERE id=? AND status='在售'",
                         new Object[]{item.productId});
-                db.delete(DbContract.CART, "id=?", new String[]{String.valueOf(item.id)});
+                if (item.id > 0) {
+                    db.delete(DbContract.CART, "id=?", new String[]{String.valueOf(item.id)});
+                }
             }
             db.setTransactionSuccessful();
         } finally {
