@@ -195,6 +195,7 @@ public class ProductEditActivity extends BaseActivity {
             if (requestCode == REQ_PICK_IMG && data != null && data.getData() != null) {
                 coverPath = ImageUtils.compressAndSaveUri(this, data.getData());
                 ImageUtils.loadCover(ivPreview, coverPath);
+                tvError.setText("");
                 toast("图片已压缩并保存到私有目录");
             } else if (requestCode == REQ_TAKE_PHOTO && cameraUri != null) {
                 coverPath = ImageUtils.compressAndSaveUri(this, cameraUri);
